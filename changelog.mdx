@@ -1,0 +1,30 @@
+---
+title: "Changelog"
+description: "What changed in each release of @bonloujs/core."
+icon: "clock-rotate-left"
+---
+
+Releases before 4.0.0 were published as `bytekit`. See the [full history on GitHub](https://github.com/sebamar88/Bonlou/blob/main/CHANGELOG.md).
+
+<Update label="4.0.2" description="December 24, 2026" tags={["Fix"]}>
+  This release fixes how `ApiClient` sends requests. Update if you use `batch`, or if you send data with `post`, `put`, or `patch`.
+
+  - `batch` shares a response only when the URL, `searchParams`, headers, body, and options all match. Before, requests with different data could be merged and lost.
+  - `post(path, { body })` sends `body` as the payload. Data with a field named `method` or `mode` is sent as data.
+  - Typed arrays such as `Uint8Array` are sent as raw bytes, and `URLSearchParams` as form data.
+  - `baseUrl` accepts a path such as `/api` in browsers.
+  - Responses such as `404` no longer open the circuit breaker.
+  - `timeoutMs` includes the time to download the response body.
+  - A canceled request rejects with the reason of your `AbortSignal`, not with `RetryError`.
+</Update>
+
+<Update label="4.0.1" description="December 24, 2026" tags={["Docs"]}>
+  - The documentation moved to [bonlou.mintlify.app](https://bonlou.mintlify.app/).
+</Update>
+
+<Update label="4.0.0" description="December 23, 2026" tags={["Breaking"]}>
+  - The package name changed from `bytekit` to `@bonloujs/core`.
+  - The CLI command changed from `bytekit` to `bonlou`.
+
+  The API did not change. Follow the [migration guide](/guides/migrate-from-bytekit) to move your project.
+</Update>

@@ -25,6 +25,7 @@
               "index",
               "quickstart",
               "guides/migrate-from-bytekit",
+              "changelog",
               "development"
             ]
           },
