@@ -1,0 +1,118 @@
+---
+title: "Migrate from bytekit"
+description: "Move your project from bytekit to @bonloujs/core in a few minutes."
+icon: "right-left"
+---
+
+ByteKit is now Bonlou. The npm package `bytekit` is deprecated, and `@bonloujs/core` replaces it.
+
+<Info>
+  If you use `bytekit` 3.2.2, this is only a rename. Exports, options, types, and behavior are the same.
+</Info>
+
+## What changed
+
+| | Before | Now |
+| --- | --- | --- |
+| Package | `bytekit` | `@bonloujs/core` |
+| Root import | `from "bytekit"` | `from "@bonloujs/core"` |
+| Focused import | `from "bytekit/api-client"` | `from "@bonloujs/core/api-client"` |
+| CLI command | `bytekit` | `bonlou` |
+| CLI without installing | `npx bytekit` | `npx @bonloujs/core` |
+| Repository | `sebamar88/bytekit` | [`sebamar88/Bonlou`](https://github.com/sebamar88/Bonlou) |
+
+Every focused import keeps its name after the slash. Names such as `ApiClient`, `RetryPolicy`, and `zodAdapter` do not change.
+
+## Migrate your project
+
+<Steps>
+  <Step title="Swap the package">
+    <CodeGroup>
+
+    ```bash npm
+    npm uninstall bytekit
+    npm install @bonloujs/core
+    ```
+
+    ```bash pnpm
+    pnpm remove bytekit
+    pnpm add @bonloujs/core
+    ```
+
+    ```bash yarn
+    yarn remove bytekit
+    yarn add @bonloujs/core
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="Update your imports">
+    In VS Code, open **Search: Replace in Files** and turn on **Use Regular Expression**. Exclude `node_modules` and your lockfile.
+
+    ```text Search
+    (["'])bytekit(?=["'/])
+    ```
+
+    ```text Replace
+    $1@bonloujs/core
+    ```
+
+    This covers `import`, `require`, dynamic `import()`, and test mocks such as `vi.mock("bytekit/api-client")`. Review the matches before you replace them.
+
+    ```ts
+    // Before
+    import { ApiClient } from "bytekit/api-client";
+    import { retry } from "bytekit/async";
+
+    // After
+    import { ApiClient } from "@bonloujs/core/api-client";
+    import { retry } from "@bonloujs/core/async";
+    ```
+  </Step>
+  <Step title="Update your CLI commands">
+    Check your `package.json` scripts, CI workflows, and Dockerfiles.
+
+    ```json package.json
+    {
+      "scripts": {
+        "types": "bonlou --swagger https://api.example.com/swagger.json"
+      }
+    }
+    ```
+
+    <Warning>
+      Use `npx @bonloujs/core`, not `npx bonlou`, when the package is not installed in the project. The `bonlou` command only exists after you install `@bonloujs/core`.
+    </Warning>
+  </Step>
+  <Step title="Check that nothing is left">
+    Search your project for `bytekit`. Look at path aliases in `tsconfig.json`, bundler settings, and files that the CLI generated with `--ddd`.
+
+    Then run your type check and tests.
+  </Step>
+</Steps>
+
+## If you use an older version
+
+`@bonloujs/core` starts from the `bytekit` 3.2.2 code. If you are on an earlier major version, its breaking changes also apply.
+
+| Your version | What to review |
+| --- | --- |
+| 3.x | The rename. See the [changelog](https://github.com/sebamar88/Bonlou/blob/main/CHANGELOG.md) for features added since your version. |
+| 2.x | The rename and the [v3 security changes](https://github.com/sebamar88/Bonlou/blob/main/docs/guides/MIGRATION_v3_SECURITY.md) to `ApiError`, logging, `CryptoUtils`, and the CLI. |
+| 1.x or 0.x | All of the above, and the modules removed in 2.0.0. See the [changelog](https://github.com/sebamar88/Bonlou/blob/main/CHANGELOG.md). |
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Will bytekit stop working?">
+    No. Published versions stay on npm and keep working. They show a deprecation warning when you install them, and new versions are published only as `@bonloujs/core`.
+  </Accordion>
+  <Accordion title="Can I use both packages while I migrate?">
+    Yes, but they are separate copies. An `ApiError` from `bytekit` is not an `instanceof` the `ApiError` from `@bonloujs/core`. Migrate the code that throws and catches the same errors together.
+  </Accordion>
+  <Accordion title="Why is the first Bonlou major version 4?">
+    The new package continues the `bytekit` version numbers. Version 4.0.0 marks the new package and command names.
+  </Accordion>
+</AccordionGroup>
+
+If something does not work after you migrate, [open an issue](https://github.com/sebamar88/Bonlou/issues).

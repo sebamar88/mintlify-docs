@@ -24,6 +24,7 @@
             "pages": [
               "index",
               "quickstart",
+              "guides/migrate-from-bytekit",
               "development"
             ]
           },
