@@ -1,73 +1,170 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Bonlou",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1238f6",
+    "light": "#718afa",
+    "dark": "#1238f6"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#0a0f24"
+    }
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "index",
+              "quickstart",
+              "development"
+            ]
+          },
+          {
+            "group": "Core guides",
+            "pages": [
+              "guides/http-client",
+              "guides/async-toolkit",
+              "guides/common-recipes",
+              "guides/resilience",
+              "guides/streaming-and-realtime"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Package reference",
+            "pages": [
+              "reference/overview",
+              "reference/import-paths"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview"
+            ]
+          },
+          {
+            "group": "HTTP",
+            "pages": [
+              "api-reference/http-client",
+              "api-reference/api-client",
+              "api-reference/response-validator",
+              "api-reference/schema-adapters",
+              "api-reference/url-helper"
+            ]
+          },
+          {
+            "group": "Resilience",
+            "pages": [
+              "api-reference/resilience",
+              "api-reference/retry-policy",
+              "api-reference/circuit-breaker",
+              "api-reference/request-cache",
+              "api-reference/request-deduplicator",
+              "api-reference/rate-limiter",
+              "api-reference/error-boundary"
+            ]
+          },
+          {
+            "group": "Async",
+            "pages": [
+              "api-reference/async",
+              "api-reference/pipeline"
+            ]
+          },
+          {
+            "group": "Observability",
+            "pages": [
+              "api-reference/observability",
+              "api-reference/logger",
+              "api-reference/profiler"
+            ]
+          },
+          {
+            "group": "Helpers",
+            "pages": [
+              "api-reference/helpers",
+              "api-reference/env-manager",
+              "api-reference/storage-utils",
+              "api-reference/file-upload-helper",
+              "api-reference/streaming-helper",
+              "api-reference/websocket-helper",
+              "api-reference/cache-manager",
+              "api-reference/compression-utils",
+              "api-reference/crypto-utils",
+              "api-reference/diff-utils",
+              "api-reference/event-emitter",
+              "api-reference/polling-helper",
+              "api-reference/url-helper"
+            ]
+          }
         ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "GitHub",
+          "href": "https://github.com/sebamar88/Bonlou",
+          "icon": "github"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "npm",
+          "href": "https://www.npmjs.com/package/@bonloujs/core",
+          "icon": "box"
         }
       ]
     }
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
   },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "label": "Issues",
+        "href": "https://github.com/sebamar88/Bonlou/issues"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "GitHub",
+      "href": "https://github.com/sebamar88/Bonlou"
     }
   },
   "contextual": {
     "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
+     "copy",
+     "view",
+     "chatgpt",
+     "claude",
+     "perplexity",
+     "mcp",
+     "cursor",
+     "vscode"
+   ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/sebamar88/Bonlou"
     }
   }
 }

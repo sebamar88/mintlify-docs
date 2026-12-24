@@ -1,47 +1,193 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Install Bonlou and make your first typed request."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+## What you get
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+Bonlou is most useful when you need more than a raw `fetch` wrapper.
 
-## Prerequisites
+- A reusable `ApiClient` with typed request helpers
+- Response validation through schema adapters
+- Retry and circuit breaker primitives
+- A focused `@bonloujs/core/async` toolkit for concurrency and timing control
+- Helper modules for streaming, storage, logging, caching, and more
 
-Before you begin, you must have:
+## Install the package
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+```bash
+npm install @bonloujs/core
+```
 
-## Get started
+```bash
+pnpm add @bonloujs/core
+```
 
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+```bash
+yarn add @bonloujs/core
+```
 
-    ```bash inline
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+<Note>
+  Bonlou was previously published as `bytekit`. To migrate, replace `bytekit` with `@bonloujs/core` in your dependencies and imports. The CLI command is now `bonlou`. The API is unchanged.
+</Note>
 
-    ```bash inline
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+## Pick an import style
 
-    ```bash inline
-    your-cli start
-    ```
-  </Step>
-</Steps>
+Use the package root for convenience:
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+```ts
+import { ApiClient, zodAdapter } from "@bonloujs/core";
+```
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
+Use focused entrypoints for clearer boundaries:
+
+```ts
+import { ApiClient } from "@bonloujs/core/api-client";
+import { retry, parallel } from "@bonloujs/core/async";
+```
+
+## Make your first request
+
+```ts
+import { ApiClient } from "@bonloujs/core/api-client";
+
+const api = new ApiClient({
+  baseUrl: "https://jsonplaceholder.typicode.com",
+});
+
+const users = await api.get("/users");
+console.log(users);
+```
+
+## Type your response
+
+```ts
+type User = {
+  id: number;
+  name: string;
+  email: string;
+};
+
+const users = await api.get<User[]>("/users");
+```
+
+## Add response validation
+
+If you already use Zod or Valibot, you can validate responses at the edge of your app.
+
+```ts
+import { ApiClient, zodAdapter } from "@bonloujs/core";
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  email: z.string().email(),
+});
+
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+});
+
+const user = await api.get("/users/1", {
+  validateResponse: zodAdapter(UserSchema),
+});
+```
+
+## Handle failures explicitly
+
+```ts
+import { ApiClient, ApiError } from "@bonloujs/core";
+
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+  locale: "en",
+});
+
+try {
+  await api.get("/users/999");
+} catch (error) {
+  if (error instanceof ApiError) {
+    console.error(error.status);
+    console.error(error.message);
+    console.error(error.body);
+  }
+}
+```
+
+## Turn on resilience
+
+```ts
+import { ApiClient } from "@bonloujs/core/api-client";
+
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+  retryPolicy: {
+    maxAttempts: 3,
+    initialDelayMs: 200,
+    backoffMultiplier: 2,
+  },
+  circuitBreaker: {
+    failureThreshold: 5,
+    timeoutMs: 30000,
+  },
+});
+```
+
+## Use the async toolkit
+
+```ts
+import { parallel, retry } from "@bonloujs/core/async";
+
+const result = await retry(fetchData, {
+  maxAttempts: 4,
+  baseDelay: 250,
+});
+
+const responses = await parallel(tasks, {
+  concurrency: 3,
+});
+```
+
+## Common next steps
+
+<CardGroup cols={2}>
+  <Card title="Learn the client model" icon="globe" href="/guides/http-client">
+    Move from raw requests to reusable request architecture.
+  </Card>
+  <Card title="Add production resilience" icon="shield" href="/guides/resilience">
+    Combine retries, rate limiting, caching, and request deduplication.
+  </Card>
+  <Card title="Control async workflows" icon="bolt" href="/guides/async-toolkit">
+    Handle concurrency, retries, timeout, and debounce patterns.
+  </Card>
+  <Card title="Review exports" icon="book" href="/reference/overview">
+    See what the package exposes before you standardize imports.
+  </Card>
+</CardGroup>
+
+## Minimal production template
+
+```ts
+import { ApiClient, createLogger } from "@bonloujs/core";
+
+const logger = createLogger({ namespace: "app-api" });
+
+export const api = new ApiClient({
+  baseUrl: process.env.API_URL ?? "http://localhost:3000/api",
+  timeoutMs: 10_000,
+  logger,
+  retryPolicy: {
+    maxAttempts: 3,
+    initialDelayMs: 200,
+  },
+  circuitBreaker: {
+    failureThreshold: 5,
+    timeoutMs: 30_000,
+  },
+});
+```
+
+<Note>
+  Continue with the [HTTP client guide](/guides/http-client) if you want the core request model, or jump to [resilience patterns](/guides/resilience) for production setup.
+</Note>

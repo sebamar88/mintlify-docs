@@ -1,0 +1,82 @@
+---
+title: "Overview"
+description: "High-level package reference for Bonlou modules."
+---
+
+## Package shape
+
+Bonlou is organized as a small set of public entrypoints. Each one maps to a focused area of responsibility.
+
+## Core entrypoints
+
+Bonlou exposes a small set of focused entrypoints instead of one large monolith.
+
+### Networking and resilience
+
+- `@bonloujs/core`: convenience root export for the main modules
+- `@bonloujs/core/api-client`: `ApiClient`, `ApiError`, request types, list helpers
+- `@bonloujs/core/retry-policy`: `RetryPolicy` and `CircuitBreaker`
+- `@bonloujs/core/response-validator`: built-in validation utilities
+- `@bonloujs/core/request-cache`: in-memory request cache primitives
+- `@bonloujs/core/request-deduplicator`: deduplicate in-flight requests
+- `@bonloujs/core/rate-limiter`: token bucket and sliding-window rate limiting
+- `@bonloujs/core/error-boundary`: normalize and isolate errors
+- `@bonloujs/core/schema-adapter`: schema adapter helpers like `zodAdapter` and `valibotAdapter`
+
+### Async toolkit
+
+- `@bonloujs/core/async`: `retry`, `parallel`, `sequential`, `race`, `allSettled`, `timeout`, `sleep`, `debounceAsync`, `throttleAsync`
+
+### Observability
+
+- `@bonloujs/core/logger`: structured logs and logger factory helpers
+- `@bonloujs/core/profiler`: execution timing and performance measurement
+- `@bonloujs/core/debug`: debug helpers for development diagnostics
+
+### Helpers
+
+- `@bonloujs/core/env-manager`: environment-aware value lookup
+- `@bonloujs/core/storage-utils`: storage access helpers
+- `@bonloujs/core/file-upload`: multipart and upload helpers
+- `@bonloujs/core/streaming`: NDJSON, SSE, and streaming downloads
+- `@bonloujs/core/websocket`: typed WebSocket helper utilities
+- `@bonloujs/core/cache-manager`: broader cache strategies beyond request caching
+- `@bonloujs/core/compression-utils`: compression and decompression helpers
+- `@bonloujs/core/crypto-utils`: hashes, HMAC, UUIDs, and secure comparisons
+- `@bonloujs/core/diff-utils`: object and array diffing
+- `@bonloujs/core/event-emitter`: event bus primitives
+- `@bonloujs/core/polling-helper`: polling with configurable intervals and control
+
+## Choose by use case
+
+| If you need to... | Use |
+| --- | --- |
+| Call REST endpoints with typed helpers | `ApiClient` |
+| Retry flaky async code outside HTTP | `@bonloujs/core/async` `retry` |
+| Protect an unstable integration | `RetryPolicy`, `CircuitBreaker`, `RateLimiter` |
+| Avoid duplicate in-flight calls | `RequestDeduplicator` |
+| Cache request results locally | `RequestCache` or `CacheManager` |
+| Consume event streams or NDJSON | `StreamingHelper` |
+| Standardize logs across modules | `Logger` or `createLogger` |
+
+## Recommended import style
+
+Use the narrowest public entrypoint that matches your use case.
+
+```ts
+import { ApiClient } from "@bonloujs/core/api-client";
+import { retry, parallel } from "@bonloujs/core/async";
+import { Logger } from "@bonloujs/core/logger";
+```
+
+If you prefer a single import surface, `@bonloujs/core` also re-exports the main modules.
+
+## Good defaults
+
+- Prefer `@bonloujs/core/api-client` and `@bonloujs/core/async` in application code when you want explicit module boundaries.
+- Prefer the root `@bonloujs/core` export in quick prototypes or small services.
+- Keep user-facing docs and examples on public package exports only.
+
+<Tip>
+  Continue with [Import paths](/reference/import-paths) for the exact public export map you can rely on.
+</Tip>

@@ -1,0 +1,98 @@
+---
+title: "Resilience patterns"
+description: "Combine retries, circuit breaking, caching, and rate limiting."
+---
+
+## Build a production-ready client
+
+Bonlou lets you combine several resilience patterns without layering multiple runtime dependencies.
+
+```ts
+import { ApiClient, RateLimiter } from "@bonloujs/core";
+
+const rateLimiter = new RateLimiter({
+  maxRequests: 50,
+  windowMs: 60_000,
+});
+
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+  retryPolicy: {
+    maxAttempts: 3,
+    initialDelayMs: 200,
+    backoffMultiplier: 2,
+  },
+  circuitBreaker: {
+    failureThreshold: 5,
+    timeoutMs: 30_000,
+  },
+  interceptors: {
+    request: async (url, init) => {
+      await rateLimiter.waitForAllowance(url);
+      return [url, init];
+    },
+  },
+});
+```
+
+## Deduplicate concurrent requests
+
+```ts
+import { ApiClient, RequestDeduplicator } from "@bonloujs/core";
+
+const deduplicator = new RequestDeduplicator();
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+});
+
+const [usersA, usersB] = await Promise.all([
+  deduplicator.execute("/users", () => api.get("/users")),
+  deduplicator.execute("/users", () => api.get("/users")),
+]);
+```
+
+This is useful when several UI surfaces request the same resource at the same time.
+
+## Use `RequestCache` directly
+
+```ts
+import { ApiClient, RequestCache } from "@bonloujs/core";
+
+const cache = new RequestCache({
+  ttl: 10 * 60 * 1000,
+  staleWhileRevalidate: 2 * 60 * 1000,
+});
+
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+});
+
+async function getStats() {
+  const cached = cache.get("/stats");
+  if (cached) return cached;
+
+  const fresh = await api.get("/stats");
+  cache.set("/stats", fresh);
+  return fresh;
+}
+```
+
+This pattern gives you a simple stale-while-revalidate workflow without coupling cache behavior to every request call.
+
+## Add structured visibility
+
+```ts
+import { ApiClient, createLogger } from "@bonloujs/core";
+
+const logger = createLogger({ namespace: "api" });
+
+const api = new ApiClient({
+  baseUrl: "https://api.example.com",
+  logger,
+  retryPolicy: {
+    maxAttempts: 3,
+  },
+});
+```
+
+Pairing retries with structured logs makes failures easier to debug in production.

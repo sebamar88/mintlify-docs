@@ -1,0 +1,55 @@
+---
+title: "Overview"
+description: "Detailed API reference map for Bonlou public modules."
+---
+
+## What this tab covers
+
+This tab breaks down the public Bonlou API by module family.
+
+- Core HTTP and request types
+- Resilience and request control primitives
+- Async utilities
+- Observability modules
+- Helper modules exposed through focused entrypoints
+
+## Public entrypoints
+
+| Entrypoint | Purpose |
+| --- | --- |
+| `@bonloujs/core` | Root export for the main surface area |
+| `@bonloujs/core/api-client` | HTTP client, request helpers, `ApiError` |
+| `@bonloujs/core/retry-policy` | `RetryPolicy`, `CircuitBreaker` |
+| `@bonloujs/core/response-validator` | Built-in response validation |
+| `@bonloujs/core/schema-adapter` | `zodAdapter`, `valibotAdapter` |
+| `@bonloujs/core/async` | Retry, timing, concurrency, flow control |
+| `@bonloujs/core/logger` | Structured logging |
+| `@bonloujs/core/profiler` | Execution timing and performance measurement |
+| `@bonloujs/core/debug` | Development diagnostics |
+| `@bonloujs/core/request-cache` | Request result caching |
+| `@bonloujs/core/request-deduplicator` | In-flight request deduplication |
+| `@bonloujs/core/rate-limiter` | Token bucket and sliding window limiters |
+| `@bonloujs/core/error-boundary` | Error normalization and boundary utilities |
+| `@bonloujs/core/env-manager` | Environment variable access |
+| `@bonloujs/core/storage-utils` | Storage helpers |
+| `@bonloujs/core/file-upload` | Upload helpers |
+| `@bonloujs/core/streaming` | NDJSON, SSE, and streamed downloads |
+| `@bonloujs/core/websocket` | WebSocket helper utilities |
+| `@bonloujs/core/cache-manager` | Generic cache strategies |
+| `@bonloujs/core/compression-utils` | Compression helpers |
+| `@bonloujs/core/crypto-utils` | Hashing, tokens, UUIDs, comparisons |
+| `@bonloujs/core/diff-utils` | Object and array diffing |
+| `@bonloujs/core/event-emitter` | Event bus primitives |
+| `@bonloujs/core/polling-helper` | Polling workflows |
+| `@bonloujs/core` (`UrlHelper`) | URL parsing, building, slugify |
+
+## How to use this section
+
+- Start with [HTTP client](/api-reference/http-client) if your app centers around API requests.
+- Start with [Resilience](/api-reference/resilience) if you need retries, caching, or throttling.
+- Start with [Async](/api-reference/async) if you only need flow-control utilities.
+- Start with [Helpers](/api-reference/helpers) if you need the rest of the utility surface.
+
+<Note>
+  This section documents public package modules and the intended purpose of each export. It is not generated from TypeDoc, so examples stay editorial and task-focused.
+</Note>

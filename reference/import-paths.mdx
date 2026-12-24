@@ -1,0 +1,61 @@
+---
+title: "Import paths"
+description: "Public import paths exposed by the package exports map."
+---
+
+## Package root
+
+```ts
+import {
+  ApiClient,
+  createLogger,
+  EnvManager,
+  StreamingHelper,
+  zodAdapter,
+} from "@bonloujs/core";
+```
+
+## Focused entrypoints
+
+```ts
+import { ApiClient } from "@bonloujs/core/api-client";
+import { RetryPolicy } from "@bonloujs/core/retry-policy";
+import { parallel, debounceAsync, timeout } from "@bonloujs/core/async";
+import { Logger } from "@bonloujs/core/logger";
+import { Profiler } from "@bonloujs/core/profiler";
+import { EnvManager } from "@bonloujs/core/env-manager";
+import { StreamingHelper } from "@bonloujs/core/streaming";
+import { WebSocketHelper } from "@bonloujs/core/websocket";
+import { UrlHelper } from "@bonloujs/core";
+```
+
+## Available public exports
+
+- `@bonloujs/core`
+- `@bonloujs/core/api-client`
+- `@bonloujs/core/retry-policy`
+- `@bonloujs/core/response-validator`
+- `@bonloujs/core/schema-adapter`
+- `@bonloujs/core/async`
+- `@bonloujs/core/logger`
+- `@bonloujs/core/profiler`
+- `@bonloujs/core/debug`
+- `@bonloujs/core/env-manager`
+- `@bonloujs/core/storage-utils`
+- `@bonloujs/core/file-upload`
+- `@bonloujs/core/streaming`
+- `@bonloujs/core/websocket`
+- `@bonloujs/core/cache-manager`
+- `@bonloujs/core/compression-utils`
+- `@bonloujs/core/crypto-utils`
+- `@bonloujs/core/diff-utils`
+- `@bonloujs/core/event-emitter`
+- `@bonloujs/core/polling-helper`
+- `@bonloujs/core/request-cache`
+- `@bonloujs/core/rate-limiter`
+- `@bonloujs/core/request-deduplicator`
+- `@bonloujs/core/error-boundary`
+
+<Warning>
+  Document only public import paths from the package `exports` map. Avoid referencing internal `src/` paths in user-facing docs.
+</Warning>

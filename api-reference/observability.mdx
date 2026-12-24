@@ -1,0 +1,38 @@
+---
+title: "Observability"
+description: "Overview of Bonlou observability modules — structured logging and performance profiling."
+---
+
+## What this group covers
+
+Use these modules when you need visibility into runtime behavior without dragging observability concerns into every feature module.
+
+<CardGroup cols={2}>
+  <Card title="Logger" icon="list" href="/api-reference/logger">
+    Structured logging for browser and Node.js with namespaces, levels, transports, and child loggers.
+  </Card>
+  <Card title="Profiler" icon="stopwatch" href="/api-reference/profiler">
+    Execution timing, checkpoints, and performance measurement for async and sync work.
+  </Card>
+</CardGroup>
+
+## Quick example
+
+```ts
+import { createLogger } from "@bonloujs/core";
+import { Profiler } from "@bonloujs/core/profiler";
+
+const logger = createLogger({ namespace: "checkout", level: "debug" });
+
+const profiler = new Profiler("checkout");
+profiler.start("create-payment");
+
+await createPayment();
+
+profiler.end("create-payment");
+logger.info("Payment created", profiler.summary());
+```
+
+<Tip>
+  Combine `Logger` and `Profiler` to emit structured timing data alongside your application logs.
+</Tip>
